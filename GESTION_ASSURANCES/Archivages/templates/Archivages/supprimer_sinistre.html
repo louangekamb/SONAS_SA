@@ -1,0 +1,25 @@
+{% extends 'Archivages/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card bg-dark text-light">
+        <div class="card-header bg-danger text-white">
+            <h4>Supprimer le sinistre</h4>
+        </div>
+        <div class="card-body">
+            <p>Êtes-vous sûr de vouloir supprimer le sinistre suivant&nbsp;?</p>
+            <ul>
+                <li><strong>N° Sinistre :</strong> {{ sinistre.idsin }}</li>
+                <li><strong>Date :</strong> {{ sinistre.date }}</li>
+                <li><strong>Lieu :</strong> {{ sinistre.lieu }}</li>
+                <li><strong>Description :</strong> {{ sinistre.description }}</li>
+            </ul>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="id_sinistre" value="{{ sinistre.id }}">
+                <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+                <a href="{% url 'sinistre_dashboard' %}" class="btn btn-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

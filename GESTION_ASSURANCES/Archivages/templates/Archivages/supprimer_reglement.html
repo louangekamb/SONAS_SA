@@ -1,0 +1,26 @@
+{% extends 'Archivages/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card bg-dark text-light">
+        <div class="card-header bg-danger text-white">
+            <h4>Supprimer le règlement</h4>
+        </div>
+        <div class="card-body">
+            <p>Êtes-vous sûr de vouloir supprimer le règlement suivant&nbsp;?</p>
+            <ul>
+                <li><strong>ID Règlement :</strong> {{ reglement.idregl }}</li>
+                <li><strong>Référence :</strong> {{ reglement.refregl }}</li>
+                <li><strong>Montant :</strong> {{ reglement.mont }}</li>
+                <li><strong>Type :</strong> {{ reglement.typregl }}</li>
+                <li><strong>Sinistre associé :</strong> {{ reglement.idsinistre_id }}</li>
+            </ul>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="id_reglement" value="{{ reglement.id }}">
+                <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+                <a href="{% url 'sinistre_dashboard' %}" class="btn btn-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

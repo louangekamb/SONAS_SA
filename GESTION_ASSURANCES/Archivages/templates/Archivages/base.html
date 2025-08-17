@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}SONAS SA - Gestion des Assurances{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #181a2b 0%, #23243a 60%, #d5d6dc 100%) !important;
+      color: #f5f5f5;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+    }
+    .navbar {
+      background: rgba(30,34,60,0.98)!important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.13);
+    }
+    .navbar-brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #0d6efd;
+      margin-right: 10px;
+    }
+    .navbar .nav-link {
+      color: #f5f5f5 !important;
+      font-weight: 500;
+      border-radius: 0.5rem;
+      margin-right: 0.2rem;
+      transition: background 0.2s, color 0.2s;
+      padding: 0.5rem 1.1rem;
+    }
+    .navbar .nav-link.active, .navbar .nav-link:focus, .navbar .nav-link:hover {
+      background: #0d6efd !important;
+      color: #fff !important;
+      font-weight: 600;
+      box-shadow: 0 2px 8px 0 rgba(13,110,253,0.08);
+    }
+    .footer {
+      background: #23243a;
+      color: #f5f5f5;
+      padding: 20px 0 0 0;
+      border-top: 1px solid #2c2f4a;
+      margin-top: 40px;
+    }
+    .footer .nav-link { color: #0d6efd; }
+    .footer .nav-link:hover { text-decoration: underline; }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body{% block body_class %}{% endblock %}>
+  {% block set_background %}{% endblock %}
+  <nav class="navbar navbar-expand-md sticky-top py-2">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <img src="{% static 'images/ImageLogo.jpg' %}" alt="Logo">
+        <span class="fw-bold" style="font-size:1.3rem; letter-spacing:1px; color:#fbc02d;">SONAS SA</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-md-0 gap-1">
+          <li class="nav-item"><a class="nav-link d-flex align-items-center {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="/"><i class="bi bi-house-door me-1"></i>Accueil</a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center {% if request.resolver_match.url_name == 'production_dashboard' %}active{% endif %}" href="{% url 'production_dashboard' %}"><i class="bi bi-file-earmark-text me-1"></i>Production</a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center {% if request.resolver_match.url_name == 'sinistre_dashboard' %}active{% endif %}" href="{% url 'sinistre_dashboard' %}"><i class="bi bi-exclamation-triangle me-1"></i>Sinistre</a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center" href="#documents-section"><i class="bi bi-archive me-1"></i>Documents</a></li>
+          <li class="nav-item"><a class="nav-link d-flex align-items-center" href="#aide-section"><i class="bi bi-question-circle me-1"></i>Aide</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer mt-auto py-3">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 mb-2">
+          <strong>SONAS SA</strong> - Gestion des Assurances<br>
+          123, Avenue de la Paix, Kolwezi, RDC<br>
+          Tél : +243 800 000 000 | Email : contact@sonas.cd
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="small">&copy; 2025 SONAS SA. Tous droits réservés.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

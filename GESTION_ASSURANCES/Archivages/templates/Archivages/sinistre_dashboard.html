@@ -1,0 +1,391 @@
+{% extends 'Archivages/base.html' %}
+{% load static %}
+{% block title %}Archiviste Sinistre{% endblock %}
+{% block body_background %}
+<style>
+  body {
+    min-height: 100vh;
+    background: url("{% static 'images/SinitreImage.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+  }
+</style>
+{% endblock %}
+{% block content %}
+  <div class="container mt-4">
+    <div class="row align-items-center mb-4">
+      <div class="col-md-2 d-none d-md-block">
+        <img src="{% static 'images/SinitreImage.jpg' %}" alt="Sinistre" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-10">
+        <h3>Gestion des sinistres</h3>
+        <p class="lead">Ajoutez, modifiez, supprimez ou consultez les sinistres</p>
+      </div>
+    </div>
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+    <ul class="nav nav-tabs mb-3" id="sinistreTabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ajout">➕ Ajouter Sinistre</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#modif">✏️ Modifier Sinistre</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#supp">🗑️ Supprimer Sinistre</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#consult">🔍 Consulter Sinistres</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#reglement">💸 Règlements</button></li>
+    </ul>
+    <div class="tab-content">
+      <!-- Onglet Ajout Sinistre -->
+      <div class="tab-pane fade show active" id="ajout">
+        <div class="card p-4 mb-4">
+          <h5>Ajouter un sinistre</h5>
+          <form method="POST" action="{% url 'ajouter_sinistre' %}">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-4 mb-3"><label>N° Sinistre</label><input type="text" name="numsin" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Date</label><input type="date" name="date" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Lieu</label><input type="text" name="lieu" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Heure</label><input type="time" name="heure" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>Description</label><textarea name="description" class="form-control"></textarea></div>
+              <div class="col-md-6 mb-3"><label>Contrat (N° police)</label>
+                <select name="numpol" class="form-select">
+                  {% for c in contrats %}<option value="{{ c.id }}">{{ c.numpol }}</option>{% endfor %}
+                </select>
+              </div>
+              <div class="col-md-6 mb-3"><label>Archiviste</label>
+                <select name="archiviste" class="form-select">
+                  {% for a in archivistes %}<option value="{{ a.id }}">{{ a.nomuti }}</option>{% endfor %}
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-danger">Enregistrer</button>
+          </form>
+        </div>
+      </div>
+      <!-- Onglet Modifier Sinistre -->
+      <div class="tab-pane fade" id="modif">
+        <div class="card p-4 mb-4">
+          <h5>Modifier un sinistre</h5>
+          <form method="POST" action="{% url 'modifier_sinistre' %}">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-4 mb-3"><label>ID Sinistre</label><input type="number" name="id_sinistre" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Nouveau montant</label><input type="number" step="0.01" name="montant" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Nouvelle date</label><input type="date" name="date_sinistre" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>Nouveau type</label><input type="text" name="type_sinistre" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>Nouvelle description</label><textarea name="desc_sinistre" class="form-control"></textarea></div>
+            </div>
+            <button class="btn btn-warning">Modifier</button>
+          </form>
+        </div>
+      </div>
+      <!-- Onglet Supprimer Sinistre -->
+      <div class="tab-pane fade" id="supp">
+        <div class="card p-4 mb-4">
+          <h5>Supprimer un sinistre</h5>
+          <form method="POST" action="{% url 'supprimer_sinistre' %}">
+            {% csrf_token %}
+            <div class="mb-3"><label>ID Sinistre</label><input type="number" name="id_sinistre" class="form-control"></div>
+            <button class="btn btn-danger">Supprimer</button>
+          </form>
+        </div>
+      </div>
+      <!-- Onglet Consulter Sinistres -->
+      <div class="tab-pane fade" id="consult">
+        <div class="card p-4 mb-4">
+          <h5>Liste des sinistres</h5>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Référence</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Montant</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in sinistres %}
+              <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.refsin }}</td>
+                <td>{{ s.datesin }}</td>
+                <td>{{ s.typesin }}</td>
+                <td>{{ s.montsin }}</td>
+                <td>{{ s.descsin }}</td>
+                <td>
+                  <a href="{% url 'modifier_sinistre' %}?id_sinistre={{ s.id }}" class="btn btn-sm btn-primary">Modifier</a>
+                  <a href="{% url 'supprimer_sinistre' %}?id_sinistre={{ s.id }}" class="btn btn-sm btn-danger ms-1">Supprimer</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Onglet Règlement -->
+      <div class="tab-pane fade" id="reglement">
+        <div class="card p-4 mb-4">
+          <h5>Ajouter un règlement</h5>
+          <form method="POST" action="{% url 'ajouter_reglement' %}">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-4 mb-3"><label>ID Règlement</label><input type="text" name="idregl" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Référence règlement</label><input type="text" name="refregl" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Montant</label><input type="number" step="0.01" name="mont" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>Type règlement (optionnel)</label><input type="text" name="typregl" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>ID Sinistre</label>
+                <select name="idsinistre" class="form-select">
+                  {% for s in sinistres %}<option value="{{ s.id }}">{{ s.idsin }}</option>{% endfor %}
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-success">Enregistrer</button>
+          </form>
+        </div>
+        <div class="card p-4 mb-4">
+          <h5>Modifier un règlement</h5>
+          <form method="POST" action="{% url 'modifier_reglement' %}">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-4 mb-3"><label>ID Règlement</label><input type="number" name="id_reglement" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Nouveau montant</label><input type="number" step="0.01" name="montant" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Nouvelle date</label><input type="date" name="date_reglement" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>Nouveau type</label><input type="text" name="type_reglement" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>Nouveau statut</label><input type="text" name="statut" class="form-control"></div>
+            </div>
+            <button class="btn btn-warning">Modifier</button>
+          </form>
+        </div>
+        <div class="card p-4 mb-4">
+          <h5>Supprimer un règlement</h5>
+          <form method="POST" action="{% url 'supprimer_reglement' %}">
+            {% csrf_token %}
+            <div class="mb-3"><label>ID Règlement</label><input type="number" name="id_reglement" class="form-control"></div>
+            <button class="btn btn-danger">Supprimer</button>
+          </form>
+        </div>
+        <div class="card p-4">
+          <h5>Liste des règlements</h5>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>ID Règlement</th>
+                <th>Référence</th>
+                <th>Montant</th>
+                <th>Type</th>
+                <th>ID Sinistre</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in reglements %}
+              <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.idregl }}</td>
+                <td>{{ r.refregl }}</td>
+                <td>{{ r.mont }}</td>
+                <td>{{ r.typregl }}</td>
+                <td>{{ r.idsinistre }}</td>
+                <td>
+                  <a href="{% url 'modifier_reglement' %}?id_reglement={{ r.id }}" class="btn btn-sm btn-primary">Modifier</a>
+                  <a href="{% url 'supprimer_reglement' %}?id_reglement={{ r.id }}" class="btn btn-sm btn-danger ms-1">Supprimer</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+
+  <div class="container mt-4">
+    <div class="row align-items-center mb-4">
+      <div class="col-md-2 d-none d-md-block">
+        <img src="{% static 'images/SinitreImage.jpg' %}" alt="Sinistre" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-10">
+        <h3>Gestion des sinistres</h3>
+        <p class="lead">Ajoutez, modifiez, supprimez ou consultez les sinistres</p>
+      </div>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <ul class="nav nav-tabs mb-3" id="sinistreTabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ajout">➕ Ajouter Sinistre</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#modif">✏️ Modifier Sinistre</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#supp">🗑️ Supprimer Sinistre</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#consult">🔍 Consulter Sinistres</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#reglement">💸 Règlements</button></li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- Onglet Règlement -->
+      <div class="tab-pane fade" id="reglement">
+        <div class="card p-4 mb-4">
+          <h5>Ajouter un règlement</h5>
+          <form method="POST" action="{% url 'ajouter_reglement' %}">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-4 mb-3"><label>ID Règlement</label><input type="text" name="idregl" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Référence règlement</label><input type="text" name="refregl" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Montant</label><input type="number" step="0.01" name="mont" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>Type règlement (optionnel)</label><input type="text" name="typregl" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>ID Sinistre</label>
+                <select name="idsinistre" class="form-select">
+                  {% for s in sinistres %}<option value="{{ s.id }}">{{ s.idsin }}</option>{% endfor %}
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-success">Enregistrer</button>
+          </form>
+        </div>
+        <div class="card p-4 mb-4">
+          <h5>Modifier un règlement</h5>
+          <form method="POST" action="{% url 'modifier_reglement' %}">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-4 mb-3"><label>ID Règlement</label><input type="number" name="id_reglement" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Nouveau montant</label><input type="number" step="0.01" name="montant" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Nouvelle date</label><input type="date" name="date_reglement" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>Nouveau type</label><input type="text" name="type_reglement" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>Nouveau statut</label><input type="text" name="statut" class="form-control"></div>
+            </div>
+            <button class="btn btn-warning">Modifier</button>
+          </form>
+        </div>
+        <div class="card p-4 mb-4">
+          <h5>Supprimer un règlement</h5>
+          <form method="POST" action="{% url 'supprimer_reglement' %}">
+            {% csrf_token %}
+            <div class="mb-3"><label>ID Règlement</label><input type="number" name="id_reglement" class="form-control"></div>
+            <button class="btn btn-danger">Supprimer</button>
+          </form>
+        </div>
+        <div class="card p-4">
+          <h5>Liste des règlements</h5>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>ID Règlement</th>
+                <th>Réf. règlement</th>
+                <th>Montant</th>
+                <th>Type règlement</th>
+                <th>ID Sinistre</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in reglements %}
+                <tr>
+                  <td>{{ r.id }}</td>
+                  <td>{{ r.idregl }}</td>
+                  <td>{{ r.refregl }}</td>
+                  <td>{{ r.mont }}</td>
+                  <td>{{ r.typregl }}</td>
+                  <td>{% if r.idsinistre %}{{ r.idsinistre.idsin }}{% endif %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Ajout -->
+      <div class="tab-pane fade show active" id="ajout">
+        <div class="card p-4">
+          <h5>Ajouter un sinistre</h5>
+          <form method="POST" action="{% url 'ajouter_sinistre' %}">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-4 mb-3"><label>N° Sinistre</label><input type="text" name="numsin" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Date</label><input type="date" name="date" class="form-control"></div>
+              <div class="col-md-4 mb-3"><label>Heure</label><input type="time" name="heure" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>Lieu</label><input type="text" name="lieu" class="form-control"></div>
+              <div class="col-md-6 mb-3"><label>Description</label><textarea name="description" class="form-control"></textarea></div>
+              <div class="col-md-6 mb-3"><label>Contrat (N° police)</label>
+                <select name="numpol" class="form-select">
+                  {% for c in contrats %}<option value="{{ c.id }}">{{ c.numpol }}</option>{% endfor %}
+                </select>
+              </div>
+              <div class="col-md-6 mb-3"><label>Archiviste</label>
+                <select name="archiviste" class="form-select">
+                  {% for a in archivistes %}<option value="{{ a.id }}">{{ a.nomuti }}</option>{% endfor %}
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-danger">Enregistrer</button>
+          </form>
+        </div>
+      </div>
+      <!-- Modification -->
+      <div class="tab-pane fade" id="modif">
+        <div class="card p-4 mb-4">
+          <h5>Modifier un sinistre</h5>
+          <p>Sélectionnez un sinistre dans la liste et cliquez sur "Modifier" pour accéder au formulaire dédié.</p>
+        </div>
+      </div>
+        <div class="card p-4">
+          <h5>Supprimer un sinistre</h5>
+          <form method="POST" action="{% url 'supprimer_sinistre' %}">
+            {% csrf_token %}
+            <div class="mb-3"><label>ID Sinistre</label><input type="number" name="id_sinistre" class="form-control"></div>
+            <button class="btn btn-secondary">Supprimer</button>
+          </form>
+        </div>
+      </div>
+      <!-- Consultation -->
+      <div class="tab-pane fade" id="consult">
+        <div class="card p-4">
+          <h5>Liste des sinistres</h5>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>ID Sinistre</th>
+                <th>Date</th>
+                <th>Lieu</th>
+                <th>Heure</th>
+                <th>Description</th>
+                <th>Statut</th>
+                <th>Contrat (N° police)</th>
+                <th>Archiviste</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in sinistres %}
+                <tr>
+                  <td>{{ s.id }}</td>
+                  <td>{{ s.idsin }}</td>
+                  <td>{{ s.date }}</td>
+                  <td>{{ s.lieu }}</td>
+                  <td>{{ s.heure }}</td>
+                  <td>{{ s.description }}</td>
+                  <td>{{ s.statut }}</td>
+                  <td>{{ s.numpol.numpol }}</td>
+                  <td>{{ s.archiviste.nomuti }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

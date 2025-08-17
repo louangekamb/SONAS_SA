@@ -1,0 +1,50 @@
+{% extends 'Archivages/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card bg-dark text-light">
+        <div class="card-header bg-primary text-white">
+            <h4>Modifier le sinistre</h4>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="id_sinistre" value="{{ sinistre.id }}">
+                <div class="mb-3">
+                    <label for="idsin" class="form-label">N° Sinistre</label>
+                    <input type="text" class="form-control" id="idsin" name="idsin" value="{{ sinistre.idsin }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="date" class="form-label">Date</label>
+                    <input type="date" class="form-control" id="date" name="date" value="{{ sinistre.date|date:'Y-m-d' }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="lieu" class="form-label">Lieu</label>
+                    <input type="text" class="form-control" id="lieu" name="lieu" value="{{ sinistre.lieu }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="heure" class="form-label">Heure</label>
+                    <input type="time" class="form-control" id="heure" name="heure" value="{{ sinistre.heure }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="3" required>{{ sinistre.description }}</textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="statut" class="form-label">Statut</label>
+                    <input type="text" class="form-control" id="statut" name="statut" value="{{ sinistre.statut }}">
+                </div>
+                <div class="mb-3">
+                    <label for="numpol" class="form-label">Contrat (N° Police)</label>
+                    <input type="text" class="form-control" id="numpol" name="numpol" value="{{ sinistre.numpol_id }}">
+                </div>
+                <div class="mb-3">
+                    <label for="archiviste" class="form-label">Archiviste</label>
+                    <input type="text" class="form-control" id="archiviste" name="archiviste" value="{{ sinistre.archiviste_id }}">
+                </div>
+                <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+                <a href="{% url 'sinistre_dashboard' %}" class="btn btn-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

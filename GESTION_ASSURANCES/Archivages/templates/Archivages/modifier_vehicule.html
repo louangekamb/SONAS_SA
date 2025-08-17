@@ -1,0 +1,24 @@
+{% extends 'Archivages/base.html' %}
+{% block title %}Modifier Véhicule{% endblock %}
+{% block content %}
+<div class="container mt-4 mb-4">
+  <div class="dashboard-card text-light">
+    <h2 class="dashboard-title mb-3" style="color:#fbc02d;">Modifier le véhicule</h2>
+    <form method="POST" action="" class="row g-3">
+      {% csrf_token %}
+      <input type="hidden" name="id_vehicule" value="{{ vehicule.id }}">
+      <div class="col-md-4 mb-3"><label class="form-label text-light">Plaque</label><input type="text" name="plaque" class="form-control bg-dark text-light border-secondary" value="{{ vehicule.plaque }}"></div>
+      <div class="col-md-4 mb-3"><label class="form-label text-light">Marque</label><input type="text" name="marqveh" class="form-control bg-dark text-light border-secondary" value="{{ vehicule.marqveh }}"></div>
+      <div class="col-md-4 mb-3"><label class="form-label text-light">Type</label><input type="text" name="typveh" class="form-control bg-dark text-light border-secondary" value="{{ vehicule.typveh }}"></div>
+      <div class="col-md-4 mb-3"><label class="form-label text-light">N° Châssis</label><input type="text" name="numchass" class="form-control bg-dark text-light border-secondary" value="{{ vehicule.numchass }}"></div>
+      <div class="col-md-4 mb-3"><label class="form-label text-light">Année</label><input type="number" name="annfab" class="form-control bg-dark text-light border-secondary" value="{{ vehicule.annfab }}"></div>
+      <div class="col-md-4 mb-3"><label class="form-label text-light">Force fiscale</label><input type="text" name="forfisc" class="form-control bg-dark text-light border-secondary" value="{{ vehicule.forfisc }}"></div>
+      <div class="col-md-4 mb-3"><label class="form-label text-light">Total transporteur</label><input type="text" name="ttrans" class="form-control bg-dark text-light border-secondary" value="{{ vehicule.ttrans }}"></div>
+      <div class="col-12 text-end">
+        <button class="btn btn-primary px-4"><i class="bi bi-pencil me-1"></i>Modifier</button>
+        <a href="{% url 'liste_vehicules' %}" class="btn btn-outline-light ms-2">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

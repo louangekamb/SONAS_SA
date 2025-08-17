@@ -1,0 +1,40 @@
+{% extends 'Archivages/base.html' %}
+{% load static %}
+{% block title %}Tableau de bord Admin{% endblock %}
+{% block body_background %}
+<style>
+  body {
+    min-height: 100vh;
+    background: url("{% static 'images/Accueil.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+  }
+</style>
+{% endblock %}
+{% block content %}
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+      <span class="navbar-brand">🛡️ Admin — Gestion Assurances</span>
+    </div>
+  </nav>
+  <div class="container mt-5">
+    <h2 class="mb-4">Bienvenue Administrateur 👨🏽‍💼</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Gérer les archivistes</h5>
+            <p class="card-text">Ajout, modification, permissions</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Suivi des contrats</h5>
+            <p class="card-text">Visualisation et statistiques</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

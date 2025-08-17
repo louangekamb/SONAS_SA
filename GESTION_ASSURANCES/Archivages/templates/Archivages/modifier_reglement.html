@@ -1,0 +1,38 @@
+{% extends 'Archivages/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card bg-dark text-light">
+        <div class="card-header bg-primary text-white">
+            <h4>Modifier le règlement</h4>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="id_reglement" value="{{ reglement.id }}">
+                <div class="mb-3">
+                    <label for="idregl" class="form-label">ID Règlement</label>
+                    <input type="text" class="form-control" id="idregl" name="idregl" value="{{ reglement.idregl }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="refregl" class="form-label">Référence</label>
+                    <input type="text" class="form-control" id="refregl" name="refregl" value="{{ reglement.refregl }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="mont" class="form-label">Montant</label>
+                    <input type="number" step="0.01" class="form-control" id="mont" name="mont" value="{{ reglement.mont }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="typregl" class="form-label">Type</label>
+                    <input type="text" class="form-control" id="typregl" name="typregl" value="{{ reglement.typregl }}">
+                </div>
+                <div class="mb-3">
+                    <label for="idsinistre" class="form-label">Sinistre associé</label>
+                    <input type="text" class="form-control" id="idsinistre" name="idsinistre" value="{{ reglement.idsinistre_id }}" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+                <a href="{% url 'sinistre_dashboard' %}" class="btn btn-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

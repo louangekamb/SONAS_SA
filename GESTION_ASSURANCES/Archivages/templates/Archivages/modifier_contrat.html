@@ -1,0 +1,21 @@
+{% extends 'Archivages/base.html' %}
+{% block title %}Modifier Contrat{% endblock %}
+{% block content %}
+<div class="container mt-4 mb-4">
+  <div class="dashboard-card text-light">
+    <h2 class="dashboard-title mb-3" style="color:#fbc02d;">Modifier le contrat</h2>
+    <form method="POST" action="" class="row g-3">
+      {% csrf_token %}
+      <input type="hidden" name="id_contrat" value="{{ contrat.id }}">
+      <div class="col-md-4 mb-3"><label class="form-label text-light">Numéro police</label><input type="text" name="numpol" class="form-control bg-dark text-light border-secondary" value="{{ contrat.numpol }}"></div>
+      <div class="col-md-4 mb-3"><label class="form-label text-light">Mode paiement</label><input type="text" name="modepaiement" class="form-control bg-dark text-light border-secondary" value="{{ contrat.modepaiement }}"></div>
+      <div class="col-md-4 mb-3"><label class="form-label text-light">Date effet</label><input type="date" name="dateff" class="form-control bg-dark text-light border-secondary" value="{{ contrat.dateff|date:'Y-m-d' }}"></div>
+      <div class="col-md-4 mb-3"><label class="form-label text-light">Date échéance</label><input type="date" name="datech" class="form-control bg-dark text-light border-secondary" value="{{ contrat.datech|date:'Y-m-d' }}"></div>
+      <div class="col-12 text-end">
+        <button class="btn btn-primary px-4"><i class="bi bi-pencil me-1"></i>Modifier</button>
+        <a href="{% url 'liste_contrats' %}" class="btn btn-outline-light ms-2">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
